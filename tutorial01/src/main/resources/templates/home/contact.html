@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" th:href="@{/css/app.css}">
+
+<title th:text="${title} ?: 'Contact'"></title>
+
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container my-4">
+
+  <div class="row">
+
+    <div class="col-lg-4 ms-auto">
+
+      <p class="lead">
+        <strong>Email:</strong> <span th:text="${email}">Fakemail@gmail.com</span><br>
+        <strong>Dirección:</strong> <span th:text="${address}">Calle Falsa 123, Ciudad Inventada</span><br>
+        <strong>Teléfono:</strong> <span th:text="${phone}">+57 300 000 0000</span>
+      </p>
+
+    </div>
+
+    <div class="col-lg-4 me-auto">
+
+      <p class="lead" th:text="${author}"></p>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+
+</html>
